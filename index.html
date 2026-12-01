@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c62828">
+<title>আলোর দিশারী ব্লাড ব্যাংক</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#c62828;--rd:#8e0000;--bg:#f6f4f4;--c:#fff;--t:#1d1d1f;--m:#6b6b70;--b:#e7e2e2;--ok:#1b8a4b;--wn:#d98a00}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:76px;font-size:15px}
+.hide{display:none!important}
+header{background:linear-gradient(135deg,var(--r),var(--rd));color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px}
+header h1{font-size:17px;line-height:1.25;font-weight:700}header small{opacity:.85;font-size:12px}
+#mb{margin-left:auto;background:#ffffff26;border:0;color:#fff;font-size:22px;width:42px;height:42px;border-radius:12px;cursor:pointer}
+.lg{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:cover}
+main{max-width:900px;margin:0 auto;padding:16px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#fff,#fdeaea);text-align:center;padding:22px 16px}
+.hero h2{font-size:20px;color:var(--rd);margin-bottom:6px}.hero p{color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.grid.s4{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--r)}.stat span{color:var(--m);font-size:13px}
+.lk{cursor:pointer}.lk:active{background:#fdeaea}.lk em{display:block;font-style:normal;color:var(--r);font-size:11.5px;margin-top:2px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--b);border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--r);border-color:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--r);color:#fff;border:0;padding:12px 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.full{width:100%;margin-top:12px}.btn.o{background:#fff;color:var(--r);border:1px solid var(--r)}.btn.g{background:var(--ok)}.btn.sm{padding:7px 12px;font-size:13px}.btn.gr{background:#eee;color:#333}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.d{display:flex;align-items:center;gap:12px;padding:12px;background:var(--c);border:1px solid var(--b);border-radius:14px;margin-bottom:10px}
+.bg{min-width:48px;height:48px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
+.av{min-width:48px;width:48px;height:48px;border-radius:50%;object-fit:cover}
+.d .i{flex:1;min-width:0}.d .i b{display:block}.d .i small{color:var(--m);display:block}
+.chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}
+.chip.ok{background:#e2f6ea;color:var(--ok)}.chip.wn{background:#fff1d6;color:var(--wn)}.chip.rd{background:#fde4e4;color:var(--r)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:30}
+nav button{flex:1;border:0;background:none;padding:8px 2px;font:inherit;font-size:11.5px;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:20px}nav button.on{color:var(--r);font-weight:700}
+.seg{display:flex;background:#eee;border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:8px;font:inherit;font-weight:600;color:var(--m)}.seg button.on{background:#fff;color:var(--r);box-shadow:0 1px 3px #0002}
+.empty{text-align:center;color:var(--m);padding:28px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:24px;opacity:0;transition:.3s;pointer-events:none;z-index:90;max-width:90%;text-align:center}#toast.on{opacity:1}
+.pc img{width:100%;border-radius:10px;margin-bottom:8px;max-height:260px;object-fit:cover}.pc h4{margin:6px 0 4px}.pc p{white-space:pre-line;color:var(--m)}#about p{margin:4px 0;white-space:pre-line}
+.gc{padding:12px 0!important;font-size:16px}.gc.on{background:var(--r)!important;color:#fff!important}.gchip{display:inline-block;background:var(--r);color:#fff;font-weight:700;border-radius:20px;padding:6px 14px;margin:4px 4px 0 0;font-size:15px}
+.kv div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--b)}.kv span{color:var(--m)}
+.top2{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+dialog{border:0;border-radius:16px;padding:22px;width:min(420px,92vw)}dialog::backdrop{background:#0006}
+#ov{position:fixed;inset:0;background:#0006;z-index:55;opacity:0;pointer-events:none;transition:.25s}#ov.open{opacity:1;pointer-events:auto}
+#dr{position:fixed;top:0;bottom:0;right:0;width:min(290px,84vw);background:#fff;z-index:60;transform:translateX(100%);transition:.25s;padding:calc(16px + env(safe-area-inset-top)) 12px 16px;display:flex;flex-direction:column;gap:2px;overflow:auto}#dr.open{transform:none}
+#dr .mu{padding:6px 10px 12px;border-bottom:1px solid var(--b);margin-bottom:8px;font-weight:600}#dr .mu small{display:block;color:var(--m);font-weight:400}
+.mi{display:block;width:100%;text-align:left;border:0;background:none;padding:13px 12px;border-radius:10px;font:inherit;color:var(--t);cursor:pointer;text-decoration:none}.mi:active,.mi:hover{background:#fdeaea}
+</style>
+</head>
+<body>
+<header><img src="logo.png" class="lg" alt=""><div><h1>আলোর দিশারী ব্লাড ব্যাংক</h1><small>রক্ত দিয়ে গড়ি মানবতার বন্ধন</small></div><button id="mb" aria-label="মেনু">☰</button></header>
+<div id="ov"></div>
+<aside id="dr">
+  <div class="mu"><span id="mU">স্বাগতম 👋</span><small id="mS">লগইন করা নেই</small></div>
+  <button class="mi" data-go="home">🏠 হোম</button>
+  <button class="mi" data-go="donors">🔎 রক্তদাতা তালিকা</button>
+  <button class="mi" data-go="request">🆘 রক্ত চাই</button>
+  <button class="mi" data-go="me" id="miMe">👤 লগইন / প্রোফাইল</button>
+  <button class="mi" id="miSign">✍️ দাতা হিসেবে নিবন্ধন</button>
+  <a class="mi hide" id="miFb" target="_blank" rel="noopener">📘 ফেসবুক গ্রুপ</a>
+  <a class="mi hide" id="miHot">📞 হটলাইন</a>
+  <button class="mi hide" id="miDev">👨‍💻 ডেভেলপার</button>
+  <button class="mi hide" id="miOut">🚪 লগআউট</button>
+</aside>
+
+<main>
+<!-- HOME -->
+<section id="home" class="sec on">
+  <div class="card hero"><img src="logo.png" class="lg" style="width:84px;height:84px;margin-bottom:8px" alt=""><h2>রক্ত দিন, জীবন বাঁচান</h2><p>হাতিয়ার স্বেচ্ছাসেবী রক্তদাতাদের সাথে যুক্ত হোন অথবা জরুরি রক্তের অনুরোধ করুন।</p>
+    <div class="row" style="margin-top:14px"><button class="btn" data-go="request">🆘 রক্ত চাই</button><button class="btn o" id="heroJoin">❤️ দাতা হোন</button></div><a id="fbBtn" class="btn g full hide" target="_blank" rel="noopener">📘 ফেসবুক গ্রুপে যুক্ত হোন</a></div>
+  <div class="grid s4">
+    <div class="stat lk" data-list="all"><b id="sDon">–</b><span>মোট দাতা</span><em>তালিকা দেখুন ›</em></div>
+    <div class="stat lk" data-list="avail"><b id="sAv">–</b><span>এখন দিতে পারবেন</span><em>তালিকা দেখুন ›</em></div>
+    <div class="stat lk" data-list="open"><b id="sOpen">–</b><span>চলমান অনুরোধ</span><em>তালিকা দেখুন ›</em></div>
+    <div class="stat lk" data-list="done"><b id="sDone">–</b><span>সম্পন্ন</span><em>তালিকা দেখুন ›</em></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-bottom:2px">🩸 আমি কাকে রক্ত দিতে পারব?</h3><p style="color:var(--m);font-size:13px;margin-bottom:10px">আপনার রক্তের গ্রুপ বেছে নিন</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="gpick"></div>
+    <div id="gres" class="hide" style="margin-top:12px;padding:12px;background:#fdeaea;border-radius:12px"></div></div>
+  <h3 style="margin:18px 0 10px">🆘 জরুরি অনুরোধ</h3><div id="openReq"></div>
+  <h3 style="margin:18px 0 10px">📢 নোটিশ ও কার্যক্রম</h3><div id="posts"></div><div class="card hide" id="about"></div>
+</section>
+<!-- DONORS -->
+<section id="donors" class="sec">
+  <div class="card"><div class="row"><div><label>রক্তের গ্রুপ</label><select id="fBg"></select></div><div><label>এলাকা</label><input id="fArea" placeholder="যেমন: তমরদ্দি"></div></div></div>
+  <div id="donList"></div>
+</section>
+<!-- REQUEST -->
+<section id="request" class="sec">
+  <form class="card" id="reqForm"><h3>🆘 রক্তের অনুরোধ</h3>
+    <label>রোগীর নাম</label><input name="patient" required>
+    <div class="row"><div><label>রক্তের গ্রুপ</label><select name="bg" class="bgSel" required></select></div><div><label>ব্যাগ</label><input name="bags" type="number" min="1" value="1" required></div></div>
+    <label>হাসপাতাল / স্থান</label><input name="hospital" required>
+    <label>এলাকা / ইউনিয়ন (ঐচ্ছিক)</label><input name="area">
+    <label>কবে প্রয়োজন</label><input name="date" type="date" required>
+    <label>যোগাযোগের মোবাইল</label><input name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" required>
+    <label>বিস্তারিত (ঐচ্ছিক)</label><textarea name="note" rows="2"></textarea>
+    <button class="btn full">অনুরোধ পাঠান</button></form>
+</section>
+<!-- ACCOUNT -->
+<section id="me" class="sec">
+  <div id="authBox">
+    <div class="seg"><button id="tLogin" class="on">লগইন</button><button id="tSign">নতুন নিবন্ধন</button></div>
+    <form class="card" id="fLogin"><h3>👤 লগইন</h3>
+      <label>ইমেইল</label><input name="email" type="email" autocomplete="username" required>
+      <label>পাসওয়ার্ড</label><input name="pass" type="password" autocomplete="current-password" required>
+      <button class="btn full">লগইন</button><button type="button" class="btn o full" id="gBtn">🔵 Google দিয়ে লগইন</button>
+      <p style="text-align:center;margin-top:12px"><a href="#" id="forgot" style="color:var(--r)">পাসওয়ার্ড ভুলে গেছেন?</a></p></form>
+  </div>
+  <div id="profBox" class="hide">
+    <div class="card" id="pc"></div>
+    <div class="row" id="pAct" style="margin-bottom:12px"><button class="btn o" id="bEdit">✏️ তথ্য এডিট</button><button class="btn gr" id="bOut">🚪 লগআউট</button></div>
+    <div class="card hide" id="nCard"><h3 style="margin-bottom:2px">🔔 জরুরি রক্তের নোটিফিকেশন</h3><p style="color:var(--m);font-size:13px">আপনার গ্রুপের রক্ত কারো লাগলে এই ফোনে নোটিফিকেশন পাবেন।</p>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="nOnly" style="width:auto"> শুধু আমার এলাকার অনুরোধ চাই</label>
+      <div id="nSt" style="margin-top:6px;color:var(--ok);font-weight:600"></div><button class="btn full" id="nOn">🔔 নোটিফিকেশন চালু করুন</button></div>
+  </div>
+  <form class="card hide" id="fDon"><h3 id="dT">❤️ রক্তদাতা নিবন্ধন</h3>
+    <div id="accF"><label>ইমেইল (লগইনের জন্য)</label><input name="email" type="email" autocomplete="username"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input name="pass" type="password" minlength="6" autocomplete="new-password"></div>
+    <label>নাম</label><input name="name" required>
+    <div class="row"><div><label>রক্তের গ্রুপ</label><select name="bg" class="bgSel" required></select></div><div><label>বয়স</label><input name="age" type="number" min="18" max="60" required></div></div>
+    <label>মোবাইল</label><input name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" required>
+    <label>এলাকা / ইউনিয়ন</label><input name="area" required>
+    <label id="cL">এ পর্যন্ত মোট কতবার রক্ত দিয়েছেন</label><input name="count" type="number" min="0" value="0">
+    <label>সর্বশেষ রক্তদানের তারিখ (না দিলে ফাঁকা)</label><input name="last" type="date">
+    <label>ছবি (ঐচ্ছিক)</label><input name="photo" type="file" accept="image/*">
+    <div class="row"><button class="btn full" id="dSub">সংরক্ষণ করুন</button><button type="button" class="btn gr full hide" id="dCan">বাতিল</button></div>
+    <button type="button" class="btn sm gr full hide" id="bDel">🗑 আমার প্রোফাইল মুছুন</button></form>
+</section>
+<!-- LIST -->
+<section id="lst" class="sec"><div class="top2"><button class="btn sm gr" data-go="home">← ফিরুন</button><h3 id="lstT"></h3></div><div id="lstB"></div></section>
+</main>
+<footer id="dev" class="hide" style="text-align:center;color:var(--m);padding:6px 0 14px;font-size:13px">ডেভেলপার: <a href="#" id="devBtn" style="color:var(--r);font-weight:600;text-decoration:none"></a></footer>
+<dialog id="devDg"><img id="devImg" class="av hide" style="width:96px;height:96px;display:block;margin:0 auto 10px" alt=""><h3 id="devNm" style="text-align:center"></h3><p id="devAb" style="white-space:pre-line;color:var(--m);margin:8px 0"></p>
+<a id="devLk" class="btn full hide" target="_blank" rel="noopener">🔗 যোগাযোগ করুন</a><button class="btn gr full" id="devX">বন্ধ করুন</button></dialog>
+<nav>
+  <button data-go="home" class="on"><span>🏠</span>হোম</button><button data-go="donors"><span>🔎</span>দাতা</button><button data-go="request"><span>🆘</span>অনুরোধ</button><button data-go="me"><span>👤</span>প্রোফাইল</button>
+</nav>
+<dialog id="exitDg"><h3 style="text-align:center">🩸 বের হতে চান?</h3><p style="text-align:center;color:var(--m);margin:8px 0 16px">আপনি কি সত্যিই সাইট থেকে বের হয়ে যেতে চান?</p>
+<div class="row"><button class="btn gr" id="exitGo">বের হন</button><button class="btn" id="exitStay">থাকুন</button></div></dialog>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyD9irafT1XAcaWFvaF1wtgbf5n_8BA6LtQ",
+  authDomain: "blood-d41c6.firebaseapp.com",
+  projectId: "blood-d41c6",
+  storageBucket: "blood-d41c6.firebasestorage.app",
+  messagingSenderId: "876155735519",
+  appId: "1:876155735519:web:5f0fea5b2be2029783c86a",
+  measurementId: "G-V6G2VCVRNM"
+});
+const db = getFirestore(app), auth = getAuth(app);
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
+const BG = ["A+","A-","B+","B-","O+","O-","AB+","AB-"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 3000); };
+const phoneOk = p => /^01[3-9]\d{8}$/.test(p);
+const days = d => d ? Math.floor((Date.now() - new Date(d)) / 864e5) : 999;
+const status = d => { const s = days(d.last); return s >= 90 ? { ok: 1, t: "দিতে পারবেন" } : { ok: 0, t: `আরও ${bn(90 - s)} দিন পর` }; };
+const okImg = s => typeof s === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s);
+const localToday = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+const av = d => okImg(d.photo) ? `<img class="av" src="${d.photo}" alt="">` : `<div class="bg">${esc(d.bg)}</div>`;
+const compress = (file, max) => new Promise((res, rej) => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", .75)); }; img.onerror = rej; img.src = u; });
+const AERR = { "auth/email-already-in-use": "এই ইমেইল দিয়ে আগেই নিবন্ধন আছে, লগইন করুন", "auth/weak-password": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন", "auth/invalid-credential": "ইমেইল বা পাসওয়ার্ড ভুল", "auth/wrong-password": "ইমেইল বা পাসওয়ার্ড ভুল", "auth/user-not-found": "ইমেইল বা পাসওয়ার্ড ভুল", "auth/invalid-email": "সঠিক ইমেইল দিন", "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে, একটু পরে আবার করুন" };
+$$(".bgSel").forEach(s => s.innerHTML = `<option value="">নির্বাচন করুন</option>` + BG.map(b => `<option>${b}</option>`).join(""));
+$("fBg").innerHTML = `<option value="">সব গ্রুপ</option>` + BG.map(b => `<option>${b}</option>`).join("");
+$("gpick").innerHTML = BG.map(g => `<button class="btn o gc" data-g="${g}">${g}</button>`).join("");
+
+// ---------- মেনু ও নেভিগেশন ----------
+const menu = o => { $("dr").classList.toggle("open", o); $("ov").classList.toggle("open", o); };
+$("mb").onclick = () => menu(true); $("ov").onclick = () => menu(false);
+function go(id) {
+  menu(false);
+  $$(".sec").forEach(s => s.classList.toggle("on", s.id === id));
+  $$("nav button").forEach(b => b.classList.toggle("on", b.dataset.go === id));
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  scrollTo(0, 0);
+  if (id === "home") { loadHome(); loadExtra(); } if (id === "donors") loadDonors(); if (id === "me") renderMe();
+}
+let signMode = false;
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go);
+  const l = e.target.closest("[data-list]"); if (l) showList(l.dataset.list);
+  const q = e.target.closest(".gc"); if (q) pickGroup(q);
+});
+$("miSign").onclick = $("heroJoin").onclick = () => { signMode = !user; go("me"); };
+$("miOut").onclick = $("bOut").onclick = async () => { await signOut(auth); menu(false); toast("লগআউট হয়েছে"); go("home"); };
+
+// ---------- কাকে দিতে পারব ----------
+const GIVE = {"A+":["A+","AB+"],"A-":["A+","A-","AB+","AB-"],"B+":["B+","AB+"],"B-":["B+","B-","AB+","AB-"],"O+":["O+","A+","B+","AB+"],"O-":["A+","A-","B+","B-","O+","O-","AB+","AB-"],"AB+":["AB+"],"AB-":["AB+","AB-"]};
+function pickGroup(b) {
+  const g = b.dataset.g; $$(".gc").forEach(x => x.classList.toggle("on", x === b));
+  $("gres").innerHTML = `<b>আপনি <span style="color:var(--r)">${g}</span> গ্রুপের দাতা।</b><div style="margin-top:4px;color:var(--m);font-size:13px">আপনি এই গ্রুপের রোগীদের রক্ত দিতে পারবেন:</div><div>${GIVE[g].map(x => `<span class="gchip">${x}</span>`).join("")}</div>${g === "O-" ? `<div style="margin-top:8px;font-size:13px">🌟 O- সবাইকে রক্ত দিতে পারে, একে ইউনিভার্সাল ডোনার বলে।</div>` : ""}<div style="margin-top:8px;color:var(--m);font-size:12px">রক্ত দেওয়ার আগে চিকিৎসকের পরামর্শ নিন।</div>`;
+  $("gres").classList.remove("hide");
+}
+
+// ---------- ডেটা ও তালিকা ----------
+let approved = [], allReq = [];
+const donCard = d => { const s = status(d); return `<div class="d">${av(d)}<div class="i"><b>${esc(d.name)} <span class="chip rd">${esc(d.bg)}</span></b><small>📍 ${esc(d.area)}</small>${d.count > 0 ? `<small>🩸 মোট ${bn(d.count)} বার রক্তদান করেছেন</small>` : ""}<span class="chip ${s.ok ? "ok" : "wn"}">${s.t}</span></div><a class="btn sm" href="tel:${esc(d.phone)}">📞 কল</a></div>`; };
+const reqCard = r => `<div class="d">${av(r)}<div class="i"><b>${esc(r.patient)} <span class="chip rd">${esc(r.bg)}</span> · ${bn(r.bags)} ব্যাগ</b><small>🏥 ${esc(r.hospital)}${r.area ? " · " + esc(r.area) : ""}</small><small>📅 ${esc(r.date)}</small>${r.status === "done" ? `<span class="chip ok">সম্পন্ন</span>` : ""}</div>${r.status === "open" ? `<a class="btn sm g" href="tel:${esc(r.phone)}">📞</a>` : ""}</div>`;
+let lastLoad = 0;
+async function loadData(force) {
+  if (!force && lastLoad && Date.now() - lastLoad < 60000) return true;
+  try {
+    approved = (await getDocs(query(collection(db, "donors"), where("approved", "==", true)))).docs.map(d => ({ id: d.id, ...d.data() }));
+    allReq = (await getDocs(collection(db, "requests"))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    lastLoad = Date.now();
+    return true;
+  } catch (e) { console.error(e); return false; }
+}
+async function loadHome() {
+  if (!(await loadData())) { $("openReq").innerHTML = `<div class="empty">ডেটা লোড করা যায়নি</div>`; return; }
+  const open = allReq.filter(r => r.status === "open").sort((a, b) => (a.date > b.date ? 1 : -1));
+  $("sDon").textContent = bn(approved.length); $("sAv").textContent = bn(approved.filter(d => status(d).ok).length);
+  $("sOpen").textContent = bn(open.length); $("sDone").textContent = bn(allReq.filter(r => r.status === "done").length);
+  $("openReq").innerHTML = open.length ? open.map(reqCard).join("") : `<div class="empty">এখন কোনো চলমান অনুরোধ নেই</div>`;
+}
+const LT = { all: "👥 মোট রক্তদাতা", avail: "✅ এখন রক্ত দিতে পারবেন", open: "🆘 চলমান অনুরোধ", done: "✔ সম্পন্ন অনুরোধ" };
+async function showList(k) {
+  await loadData(); go("lst"); $("lstT").textContent = LT[k]; let l;
+  if (k === "all" || k === "avail") { l = approved.filter(d => k === "all" || status(d).ok).sort((a, b) => status(b).ok - status(a).ok || (b.count || 0) - (a.count || 0)); $("lstB").innerHTML = l.length ? `<p style="color:var(--m);margin-bottom:10px">মোট ${bn(l.length)} জন</p>` + l.map(donCard).join("") : `<div class="empty">কোনো দাতা নেই</div>`; }
+  else { l = allReq.filter(r => (k === "open") === (r.status === "open")); $("lstB").innerHTML = l.length ? `<p style="color:var(--m);margin-bottom:10px">মোট ${bn(l.length)} টি</p>` + l.map(reqCard).join("") : `<div class="empty">কোনো অনুরোধ নেই</div>`; }
+}
+async function loadDonors() {
+  if (!approved.length) await loadData();
+  const bg = $("fBg").value, ar = $("fArea").value.trim().toLowerCase();
+  const l = approved.filter(d => (!bg || d.bg === bg) && (!ar || (d.area || "").toLowerCase().includes(ar))).sort((a, b) => status(b).ok - status(a).ok);
+  $("donList").innerHTML = l.length ? l.map(donCard).join("") : `<div class="empty">কোনো দাতা পাওয়া যায়নি</div>`;
+}
+$("fBg").onchange = $("fArea").oninput = loadDonors;
+
+// ---------- সেটিংস, নোটিশ, ডেভেলপার ----------
+let VAPID = "", NMODE = "auto", DEV = null;
+async function loadExtra() {
+  try {
+    const s = await getDoc(doc(db, "settings", "site")), c = s.exists() ? s.data() : {};
+    VAPID = c.vapid || ""; NMODE = c.notifyMode || "auto"; $("nCard").classList.toggle("hide", NMODE === "off" || !me);
+    if (c.fb) { $("fbBtn").href = c.fb; $("fbBtn").classList.remove("hide"); $("miFb").href = c.fb; $("miFb").classList.remove("hide"); }
+    if (c.phone) { $("miHot").href = "tel:" + c.phone; $("miHot").textContent = "📞 হটলাইন: " + c.phone; $("miHot").classList.remove("hide"); }
+    const h = [c.about ? `<p>${esc(c.about)}</p>` : "", c.phone ? `<p>📞 হটলাইন: <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></p>` : "", c.addr ? `<p>📍 ${esc(c.addr)}</p>` : ""].join("");
+    $("about").innerHTML = h; $("about").classList.toggle("hide", !h);
+    if (c.devName) { DEV = c; $("devBtn").textContent = c.devName; $("dev").classList.remove("hide"); $("miDev").classList.remove("hide"); }
+  } catch (e) { console.error(e); }
+  try {
+    const p = (await getDocs(collection(db, "posts"))).docs.map(d => d.data()).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)).slice(0, 10);
+    $("posts").innerHTML = p.length ? p.map(x => `<div class="card pc">${okImg(x.photo) ? `<img src="${x.photo}" alt="">` : ""}<span class="chip wn">${esc(x.type)}</span><h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></div>`).join("") : `<div class="empty">এখনো কোনো নোটিশ নেই</div>`;
+  } catch (e) { console.error(e); }
+}
+const openDev = e => { e?.preventDefault(); if (!DEV) return; menu(false); $("devNm").textContent = DEV.devName; $("devAb").textContent = DEV.devAbout || ""; $("devImg").src = DEV.devPhoto || ""; $("devImg").classList.toggle("hide", !DEV.devPhoto); $("devLk").href = DEV.devLink || "#"; $("devLk").classList.toggle("hide", !DEV.devLink); $("devDg").showModal(); };
+$("devBtn").onclick = $("miDev").onclick = openDev; $("devX").onclick = () => $("devDg").close();
+
+// ---------- রক্তের অনুরোধ ----------
+$("reqForm").elements.date.min = localToday();
+$("reqForm").onsubmit = async e => {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+  if (!phoneOk(f.phone)) return toast("সঠিক মোবাইল নম্বর দিন");
+  try {
+    const rr = await addDoc(collection(db, "requests"), { patient: f.patient.trim(), bg: f.bg, bags: +f.bags, hospital: f.hospital.trim(), area: (f.area || "").trim(), date: f.date, phone: f.phone, note: f.note.trim(), status: "open", createdAt: serverTimestamp() });
+    fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: rr.id }) }).catch(() => {});
+    e.target.reset(); lastLoad = 0; toast("✅ অনুরোধ পাঠানো হয়েছে"); go("home");
+  } catch (er) { console.error(er); toast("ব্যর্থ হয়েছে, আবার চেষ্টা করুন"); }
+};
+
+// ---------- অ্যাকাউন্ট ও প্রোফাইল ----------
+let user = null, me = null, editing = false, busy = false;
+async function loadMe() { me = null; if (user) { try { const s = await getDoc(doc(db, "donors", user.uid)); me = s.exists() ? s.data() : null; } catch (e) { console.error(e); } } }
+onAuthStateChanged(auth, async u => { user = u; if (busy) return; editing = false; await loadMe(); renderMe(); });
+const fD = () => $("fDon").elements;
+function fillDon(d) { const f = fD(); for (const k of ["name", "bg", "age", "phone", "area", "last"]) f[k].value = d[k] ?? ""; f.count.value = d.count || 0; f.photo.value = ""; }
+function renderMe() {
+  const li = !!user;
+  $("authBox").classList.toggle("hide", li); $("profBox").classList.toggle("hide", !li);
+  $("miMe").textContent = li ? "👤 আমার প্রোফাইল" : "👤 লগইন / প্রোফাইল"; $("miOut").classList.toggle("hide", !li);
+  $("mU").textContent = me ? me.name : li ? "স্বাগতম 👋" : "স্বাগতম 👋"; $("mS").textContent = li ? user.email : "লগইন করা নেই";
+  const f = fD(); f.email.required = f.pass.required = !li; $("accF").classList.toggle("hide", li);
+  if (!li) {
+    $("tLogin").classList.toggle("on", !signMode); $("tSign").classList.toggle("on", signMode);
+    $("fLogin").classList.toggle("hide", signMode); $("fDon").classList.toggle("hide", !signMode);
+    $("dT").textContent = "❤️ রক্তদাতা নিবন্ধন"; $("dCan").classList.add("hide"); $("bDel").classList.add("hide"); f.count.readOnly = false; $("cL").textContent = "এ পর্যন্ত মোট কতবার রক্ত দিয়েছেন"; return;
+  }
+  $("bEdit").classList.toggle("hide", !me); $("nCard").classList.toggle("hide", !me || NMODE === "off");
+  if (!me) { $("pc").innerHTML = `<p>✅ <b>${esc(user.email)}</b> দিয়ে লগইন করেছেন।<br>দাতা হিসেবে যুক্ত হতে নিচের তথ্য দিন।</p>`; editing = true; f.count.readOnly = false; $("dT").textContent = "❤️ প্রোফাইল সম্পূর্ণ করুন"; $("dCan").classList.add("hide"); $("bDel").classList.add("hide"); }
+  else {
+    const s = status(me);
+    $("pc").innerHTML = `<div style="text-align:center">${okImg(me.photo) ? `<img class="av" style="width:92px;height:92px" src="${me.photo}" alt="">` : `<div class="bg" style="width:92px;height:92px;margin:auto;font-size:30px">${esc(me.bg)}</div>`}<h3 style="margin:8px 0 4px">${esc(me.name)}</h3><span class="chip rd">${esc(me.bg)}</span> <span class="chip ${me.approved ? "ok" : "wn"}">${me.approved ? "অনুমোদিত" : "অনুমোদনের অপেক্ষায়"}</span></div>
+      <div class="kv" style="margin-top:12px"><div><span>অবস্থা</span><b class="chip ${s.ok ? "ok" : "wn"}">${s.t}</b></div><div><span>🩸 মোট রক্তদান</span><b>${bn(me.count || 0)} বার</b></div><div><span>📅 সর্বশেষ দান</span><b>${esc(me.last) || "—"}</b></div><div><span>📞 মোবাইল</span><b>${esc(me.phone)}</b></div><div><span>📍 এলাকা</span><b>${esc(me.area)}</b></div><div><span>🎂 বয়স</span><b>${bn(me.age || "")}</b></div><div><span>✉️ ইমেইল</span><b style="word-break:break-all">${esc(user.email)}</b></div></div>
+      ${me.approved ? "" : `<p style="color:var(--wn);font-size:13px;margin-top:8px">আপনার তথ্য অ্যাডমিন অনুমোদন করলে পাবলিক তালিকায় দেখা যাবে।</p>`}`;
+    $("dT").textContent = "✏️ তথ্য এডিট"; f.count.readOnly = true; $("cL").textContent = "মোট রক্তদান (অ্যাডমিন হালনাগাদ করেন)"; $("dCan").classList.remove("hide"); $("bDel").classList.remove("hide");
+  }
+  $("fDon").classList.toggle("hide", !editing); nUI();
+}
+$("tLogin").onclick = () => { signMode = false; renderMe(); }; $("tSign").onclick = () => { signMode = true; renderMe(); };
+$("bEdit").onclick = () => { editing = true; fillDon(me); renderMe(); $("fDon").scrollIntoView({ behavior: "smooth" }); };
+$("dCan").onclick = () => { editing = false; renderMe(); };
+$("fLogin").onsubmit = async e => {
+  e.preventDefault(); const f = e.target.elements;
+  try { await signInWithEmailAndPassword(auth, f.email.value.trim(), f.pass.value); e.target.reset(); toast("✅ লগইন সফল"); } catch (er) { toast(AERR[er.code] || "লগইন ব্যর্থ হয়েছে"); }
+};
+$("gBtn").onclick = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (er) { if (er.code !== "auth/popup-closed-by-user") toast("Google লগইন হয়নি — ইমেইল দিয়ে লগইন করুন"); } };
+$("forgot").onclick = async e => {
+  e.preventDefault(); const em = $("fLogin").elements.email.value.trim(); if (!em) return toast("আগে ইমেইল লিখুন");
+  try { await sendPasswordResetEmail(auth, em); toast("📧 পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে"); } catch (er) { toast(AERR[er.code] || "পাঠানো যায়নি"); }
+};
+$("fDon").onsubmit = async e => {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+  if (!phoneOk(f.phone)) return toast("সঠিক মোবাইল নম্বর দিন");
+  busy = true;
+  try {
+    let u = user;
+    if (!u) { u = (await createUserWithEmailAndPassword(auth, f.email.trim(), f.pass)).user; user = u; }
+    const old = me || {};
+    const data = { name: f.name.trim(), bg: f.bg, age: +f.age || 0, phone: f.phone, area: f.area.trim(), last: f.last || "", photo: f.photo && f.photo.size ? await compress(f.photo, 400) : (old.photo || ""), uid: u.uid, email: u.email, count: me ? (old.count || 0) : (+f.count || 0), approved: me ? !!old.approved : false };
+    if (me) await updateDoc(doc(db, "donors", u.uid), data); else await setDoc(doc(db, "donors", u.uid), { ...data, createdAt: serverTimestamp() });
+    const tk = localStorage.getItem("ntk");
+    if (tk) setDoc(doc(db, "tokens", tk), { token: tk, uid: u.uid, bg: data.bg, phone: data.phone, area: data.area, onlyArea: $("nOnly").checked, createdAt: serverTimestamp() }).catch(() => {});
+    e.target.reset(); editing = false; await loadMe(); busy = false; renderMe(); toast(old.name ? "✅ তথ্য সংরক্ষিত" : "✅ নিবন্ধন সম্পন্ন! অ্যাডমিন অনুমোদনের পর তালিকায় আসবে");
+  } catch (er) { console.error(er); busy = false; toast(AERR[er.code] || "ব্যর্থ হয়েছে, আবার চেষ্টা করুন"); }
+};
+$("bDel").onclick = async () => {
+  if (!confirm("আপনার দাতা প্রোফাইল স্থায়ীভাবে মুছে ফেলবেন?")) return;
+  try {
+    const tk = localStorage.getItem("ntk"); if (tk) { await deleteDoc(doc(db, "tokens", tk)).catch(() => {}); localStorage.removeItem("ntk"); }
+    await deleteDoc(doc(db, "donors", user.uid)); me = null; editing = false;
+    try { await deleteUser(user); toast("প্রোফাইল ও অ্যাকাউন্ট মুছে ফেলা হয়েছে"); go("home"); } catch { toast("প্রোফাইল মুছেছে। অ্যাকাউন্ট মুছতে আবার লগইন করে চেষ্টা করুন"); renderMe(); }
+  } catch (er) { console.error(er); toast("মোছা যায়নি"); }
+};
+
+// ---------- নোটিফিকেশন (দাতার প্রোফাইল থেকে চালু/বন্ধ) ----------
+const nUI = () => { let on = ""; try { on = localStorage.getItem("ntk") || ""; } catch {} $("nSt").textContent = on ? "✅ এই ফোনে নোটিফিকেশন চালু আছে" : ""; $("nOn").textContent = on ? "নোটিফিকেশন বন্ধ করুন" : "🔔 নোটিফিকেশন চালু করুন"; };
+$("nOn").onclick = async () => {
+  try {
+    const old = localStorage.getItem("ntk");
+    if (old) { await deleteDoc(doc(db, "tokens", old)); localStorage.removeItem("ntk"); nUI(); return toast("নোটিফিকেশন বন্ধ করা হয়েছে"); }
+    if (!me) return toast("আগে প্রোফাইল সম্পূর্ণ করুন");
+    if (!(await isSupported())) return toast("এই ব্রাউজারে নোটিফিকেশন সমর্থিত নয়");
+    if (!VAPID) return toast("নোটিফিকেশন এখনো চালু করা হয়নি");
+    if ((await Notification.requestPermission()) !== "granted") return toast("নোটিফিকেশনের অনুমতি দিন");
+    const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+    const token = await getToken(getMessaging(app), { vapidKey: VAPID, serviceWorkerRegistration: reg });
+    await setDoc(doc(db, "tokens", token), { token, uid: user.uid, bg: me.bg, phone: me.phone, area: me.area || "", onlyArea: $("nOnly").checked, createdAt: serverTimestamp() });
+    localStorage.setItem("ntk", token); nUI(); toast("🔔 নোটিফিকেশন চালু হয়েছে");
+  } catch (e) { console.error(e); toast("চালু করা যায়নি"); }
+};
+isSupported().then(ok => { if (ok) onMessage(getMessaging(app), p => toast("🆘 " + (p.notification?.title || "") + " — " + (p.notification?.body || ""))); }).catch(() => {});
+
+// ---------- ব্যাক চাপলে বের হওয়ার আগে নিশ্চিতকরণ ----------
+// ব্রাউজার ব্যবহারকারীর প্রথম ট্যাপ/কী-চাপের আগে যোগ করা হিস্ট্রি এন্ট্রি এড়িয়ে যায়,
+// তাই গার্ড এন্ট্রি প্রথম ইন্টারঅ্যাকশনের সময় বসানো হয়।
+{
+  const dg = $("exitDg"), EV = ["click", "touchend", "pointerup", "keydown"];
+  let armed = false, guarded = false, leaving = false;
+  const guard = () => { history.pushState({ guard: 1 }, "", location.href); guarded = true; };
+  const arm = () => { if (armed) return; armed = true; EV.forEach(t => removeEventListener(t, arm, true)); guard(); };
+  EV.forEach(t => addEventListener(t, arm, true));
+  addEventListener("popstate", () => { if (!armed || leaving) return; guarded = false; if (!dg.open) dg.showModal(); });
+  dg.addEventListener("close", () => { if (!leaving && !guarded) guard(); });
+  $("exitStay").onclick = () => dg.close();
+  $("exitGo").onclick = () => {
+    leaving = true; dg.close(); history.back();
+    setTimeout(() => { leaving = false; toast("আবার ব্যাক চাপলে সাইট থেকে বের হবেন"); }, 700);
+  };
+}
+
+go(["home","donors","request","me"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
+</script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#8e0000">
+<title>অ্যাডমিন প্যানেল – আলোর দিশারী ব্লাড ব্যাংক</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#c62828;--rd:#8e0000;--bg:#f3f4f7;--c:#fff;--t:#1b1f2a;--m:#6b7280;--b:#e5e7eb;--ok:#15803d;--wn:#b45309;--sb:#1b1f2a}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:14.5px}
+button,input,select,textarea{font:inherit}.hide{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--rd),var(--r))}
+.lbox{background:#fff;border-radius:18px;padding:28px 22px;width:100%;max-width:380px;box-shadow:0 20px 50px #0004}
+.lbox img{width:84px;height:84px;display:block;margin:0 auto}.lbox h1{text-align:center;font-size:19px;margin:8px 0 2px}.lbox p{text-align:center;color:var(--m);margin-bottom:12px;font-size:13px}
+#lerr{color:var(--r);font-size:13px;margin-top:8px;min-height:18px;text-align:center}
+#app{display:flex;min-height:100vh}
+aside{width:236px;background:var(--sb);color:#cfd3dc;padding:18px 12px;position:fixed;top:0;bottom:0;display:flex;flex-direction:column}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;color:#fff;font-weight:700;line-height:1.25;font-size:14px}.brand img{width:40px;height:40px;border-radius:50%}
+aside button.n{display:flex;gap:10px;align-items:center;width:100%;padding:11px 12px;border:0;background:none;color:inherit;border-radius:10px;cursor:pointer;margin-bottom:4px;text-align:left}
+aside button.n:hover{background:#ffffff12}aside button.n.on{background:var(--r);color:#fff}
+.bd{margin-left:auto;background:#fff;color:var(--r);font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px}
+aside .ft{margin-top:auto;font-size:12px;padding:8px}aside .ft a{color:#ffb4b4}
+.wrap{margin-left:236px;flex:1;min-width:0}
+.top{background:#fff;border-bottom:1px solid var(--b);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.top h2{font-size:18px}.top small{color:var(--m)}main{padding:22px;max-width:1150px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.2fr 1fr}.gp{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:18px}.card h3{font-size:15px;margin-bottom:12px}
+.stat{display:flex;gap:12px;align-items:center}.stat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#fde8e8}
+.stat b{font-size:24px;display:block;line-height:1.1}.stat span{color:var(--m);font-size:13px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}.bar .l{width:34px;font-weight:700}.bar .tr{flex:1;height:10px;background:#f0f1f4;border-radius:8px;overflow:hidden}.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--r),#ef5350);border-radius:8px}.bar .v{width:26px;text-align:right;color:var(--m)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tb input{flex:2;min-width:170px}.tb select{flex:1;min-width:105px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--b);border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--r);border-color:transparent}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--r);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.sm{padding:6px 11px;font-size:13px}.btn.g{background:var(--ok)}.btn.o{background:#fff;color:var(--r);border:1px solid var(--r)}.btn.gr{background:#eef0f4;color:#333}.btn.full{width:100%;margin-top:14px}
+.chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.ok{background:#dcfce7;color:var(--ok)}.chip.wn{background:#fef3c7;color:var(--wn)}.chip.rd{background:#fee2e2;color:var(--r)}
+.bgb{display:inline-grid;place-items:center;min-width:38px;height:30px;border-radius:8px;background:var(--r);color:#fff;font-weight:700;font-size:13px}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#eee;flex:none}.av.ph0{display:inline-grid;place-items:center;background:#fde8e8;color:var(--r);font-weight:700}
+.nm{display:flex;align-items:center;gap:10px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--b);border-radius:14px;overflow:hidden}
+th{background:#f8f9fb;text-align:left;font-size:12.5px;color:var(--m);padding:11px 12px;font-weight:600}
+td{padding:10px 12px;border-top:1px solid var(--b);vertical-align:middle}td.a{display:flex;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--m);padding:30px}
+.pcard img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:8px}.pcard p{color:var(--m);white-space:pre-line;margin:4px 0 10px;max-height:4.6em;overflow:hidden}
+dialog{border:0;border-radius:16px;padding:20px;width:min(460px,94vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px #0005}dialog::backdrop{background:#0006}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:4px}.ph img{width:76px;height:76px;border-radius:14px;object-fit:cover;background:#eee}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:24px;opacity:0;transition:.3s;pointer-events:none;z-index:99}#toast.on{opacity:1}
+.mnav{display:none}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}}
+@media(max-width:760px){
+ aside{display:none}.wrap{margin:0}main{padding:14px 12px 90px}.top{padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top))}
+ .mnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+ .mnav button{flex:1;border:0;background:none;padding:8px 2px;font-size:11px;color:var(--m);display:flex;flex-direction:column;align-items:center;gap:1px}.mnav button span{font-size:19px}.mnav button.on{color:var(--r);font-weight:700}
+ table,tbody,tr,td{display:block}thead{display:none}table{background:none;border:0}
+ tr{background:#fff;border:1px solid var(--b);border-radius:14px;margin-bottom:10px;padding:6px 4px}
+ td{border:0;padding:6px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center}td::before{content:attr(data-l);color:var(--m);font-size:12.5px}
+ td.a{justify-content:flex-start}td.a::before,td.nmc::before{display:none}
+}
+.pk{display:flex;gap:8px;align-items:center;font-weight:400;margin:7px 0}.pk input{width:auto}
+</style>
+</head>
+<body>
+<div id="login"><form class="lbox" id="lf"><img src="logo.png" alt=""><h1>অ্যাডমিন লগইন</h1><p>আলোর দিশারী ব্লাড ব্যাংক, হাতিয়া</p>
+<label>ইমেইল</label><input name="email" type="email" autocomplete="username" required>
+<label>পাসওয়ার্ড</label><input name="pass" type="password" autocomplete="current-password" required>
+<div id="lerr"></div><button class="btn full">লগইন করুন</button></form></div>
+
+<div id="app" class="hide">
+<aside>
+  <div class="brand"><img src="logo.png" alt=""><div>আলোর দিশারী<br>ব্লাড ব্যাংক</div></div>
+  <button class="n on" data-v="dash">📊 ড্যাশবোর্ড</button>
+  <button class="n" data-v="donors">👥 রক্তদাতা <span class="bd hide" id="bdD">0</span></button>
+  <button class="n" data-v="reqs">🆘 অনুরোধ <span class="bd hide" id="bdR">0</span></button>
+  <button class="n" data-v="posts">📢 নোটিশ/ছবি</button>
+  <button class="n" data-v="set">⚙️ সেটিংস</button>
+  <button class="n" data-v="adm">👮 অ্যাডমিন</button>
+  <div class="ft"><div id="who" style="word-break:break-all;margin-bottom:8px"></div><a href="index.html">← পাবলিক সাইট</a> · <a href="#" id="lo">লগআউট</a></div>
+</aside>
+<div class="wrap">
+  <div class="top"><div><h2 id="ttl">ড্যাশবোর্ড</h2><small id="sub"></small></div><div style="display:flex;gap:8px"><button class="btn sm gr" id="rf">🔄</button><button class="btn sm o" id="lo2">লগআউট</button></div></div>
+  <main>
+    <div id="v-dash">
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="card stat"><div class="ic">👥</div><div><b id="k1">0</b><span>অনুমোদিত দাতা</span></div></div>
+        <div class="card stat"><div class="ic">⏳</div><div><b id="k2">0</b><span>অপেক্ষমাণ দাতা</span></div></div>
+        <div class="card stat"><div class="ic">🆘</div><div><b id="k3">0</b><span>চলমান অনুরোধ</span></div></div>
+        <div class="card stat"><div class="ic">✅</div><div><b id="k4">0</b><span>সম্পন্ন অনুরোধ</span></div></div>
+      </div>
+      <div class="grid g2"><div class="card"><h3>গ্রুপ অনুযায়ী দাতা</h3><div id="bars"></div></div><div class="card"><h3>অনুমোদনের অপেক্ষায়</h3><div id="pend"></div></div></div>
+    </div>
+    <div id="v-donors" class="hide">
+      <div class="tb"><input id="dq" placeholder="🔍 নাম, মোবাইল, এলাকা"><select id="dst"><option value="">সব অবস্থা</option><option value="p">অপেক্ষমাণ</option><option value="a">অনুমোদিত</option><option value="e">এখন দিতে পারবেন</option></select><select id="dbg"></select><button class="btn" data-a="new" data-k="donor">＋ নতুন দাতা</button><button class="btn o" id="csv">⬇ CSV</button></div>
+      <div id="dl"></div>
+    </div>
+    <div id="v-reqs" class="hide">
+      <div class="tb"><input id="rq" placeholder="🔍 রোগী, হাসপাতাল, মোবাইল"><select id="rst"><option value="">সব অবস্থা</option><option value="open">চলমান</option><option value="done">সম্পন্ন</option></select><select id="rbg"></select><button class="btn" data-a="new" data-k="req">＋ নতুন অনুরোধ</button></div>
+      <div id="rl"></div>
+    </div>
+    <div id="v-posts" class="hide">
+      <div class="tb"><button class="btn" data-a="new" data-k="post">＋ নতুন নোটিশ / ছবি</button></div>
+      <div id="pl" class="grid gp"></div>
+    </div>
+    <div id="v-adm" class="hide"><div class="tb"><button class="btn" data-a="newAdm">＋ নতুন অ্যাডমিন যোগ করুন</button></div>
+      <p style="color:var(--m);margin-bottom:12px;font-size:13px">এখানে যোগ করা অ্যাডমিনরা শুধু আপনার দেওয়া অনুমতির কাজগুলো করতে পারবেন।</p><div id="al"></div></div>
+    <div id="v-set" class="hide"><form class="card" id="sf" style="max-width:560px"><h3>ওয়েবসাইট সেটিংস</h3><div id="sfF"></div><button class="btn full">সংরক্ষণ করুন</button></form></div>
+  </main>
+</div>
+</div>
+<nav class="mnav hide" id="mn"><button class="on" data-v="dash"><span>📊</span>হোম</button><button data-v="donors"><span>👥</span>দাতা</button><button data-v="reqs"><span>🆘</span>অনুরোধ</button><button data-v="posts"><span>📢</span>নোটিশ</button><button data-v="set"><span>⚙️</span>সেটিংস</button><button data-v="adm"><span>👮</span>অ্যাডমিন</button></nav>
+
+<dialog id="dg"><form id="df"><h3 id="dgT"></h3><div id="dgF"></div>
+<div class="row" style="margin-top:16px"><button type="button" class="btn gr" id="dgX">বাতিল</button><button class="btn">সংরক্ষণ</button></div></form></dialog>
+<dialog id="ad"><form id="af"><h3 id="adT"></h3>
+<label>নাম</label><input name="aname" required>
+<label>ইমেইল</label><input name="aemail" type="email" required>
+<div id="passW"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input name="apass" type="text" minlength="6" autocomplete="off"></div>
+<label>ভূমিকা</label><select name="role" id="roleSel"><option value="sub">সাধারণ অ্যাডমিন (নির্ধারিত অনুমতি)</option><option value="super">সুপার অ্যাডমিন (সব অনুমতি)</option></select>
+<div id="ppW"><label>অনুমতি নির্ধারণ</label><div id="pp"></div></div>
+<div class="row" style="margin-top:16px"><button type="button" class="btn gr" id="adX">বাতিল</button><button class="btn">সংরক্ষণ</button></div></form></dialog>
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const CFG = {
+  apiKey: "AIzaSyD9irafT1XAcaWFvaF1wtgbf5n_8BA6LtQ",
+  authDomain: "blood-d41c6.firebaseapp.com",
+  projectId: "blood-d41c6",
+  storageBucket: "blood-d41c6.firebasestorage.app",
+  messagingSenderId: "876155735519",
+  appId: "1:876155735519:web:5f0fea5b2be2029783c86a",
+  measurementId: "G-V6G2VCVRNM"
+};
+const app = initializeApp(CFG);
+const db = getFirestore(app), auth = getAuth(app);
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
+const BG = ["A+","A-","B+","B-","O+","O-","AB+","AB-"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2600); };
+const days = d => d ? Math.floor((Date.now() - new Date(d)) / 864e5) : 999;
+const elig = d => days(d.last) >= 90;
+const okImg = s => typeof s === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s);
+const localToday = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+const csvSafe = c => { const s = String(c ?? ""); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; };
+const av = d => okImg(d.photo) ? `<img class="av" src="${d.photo}" alt="">` : `<span class="av ph0">${esc((d.name || d.patient || "?")[0])}</span>`;
+let D = [], R = [], P = [], A = [], view = "dash", cur = null, photo = "", devPhoto = "", me = null;
+const can = p => me && (me.role === "super" || me.perms?.[p]);
+const PERMS = [["d_view","দাতা তালিকা দেখা"],["d_add","দাতা যোগ করা"],["d_edit","দাতা এডিট ও রক্তদান আপডেট"],["d_appr","দাতা অনুমোদন/বাতিল"],["d_del","দাতা ডিলিট"],["r_view","অনুরোধ দেখা"],["r_add","অনুরোধ যোগ করা"],["r_edit","অনুরোধ এডিট/সম্পন্ন করা"],["r_del","অনুরোধ ডিলিট"],["p_manage","নোটিশ/ছবি যোগ, এডিট, ডিলিট"],["s_edit","সাইট সেটিংস ও ডেভেলপার তথ্য এডিট"]];
+
+// ছবি কমপ্রেস (Storage ছাড়াই Firestore-এ রাখার জন্য)
+const compress = (file, max) => new Promise((res, rej) => {
+  const img = new Image(), u = URL.createObjectURL(file);
+  img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k; c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL("image/jpeg", .75)); };
+  img.onerror = rej; img.src = u;
+});
+
+// ফর্ম স্কিমা
+const OPT = a => a.map(x => Array.isArray(x) ? x : [x, x]);
+const SCHEMA = {
+  donor: { col: "donors", t: ["নতুন দাতা যোগ করুন", "দাতার তথ্য সম্পাদনা"], max: 400, f: [
+    ["photo"], ["name", "নাম", "text", 1], ["bg", "রক্তের গ্রুপ", "sel", 1, BG], ["age", "বয়স", "number"], ["phone", "মোবাইল (01XXXXXXXXX)", "tel", 1], ["area", "এলাকা / ইউনিয়ন", "text"], ["count", "মোট কতবার রক্ত দিয়েছেন", "number"], ["last", "সর্বশেষ রক্তদান", "date"], ["approved", "অনুমোদিত (পাবলিক তালিকায় দেখাবে)", "check"]], def: { approved: true } },
+  req: { col: "requests", t: ["নতুন অনুরোধ", "অনুরোধ সম্পাদনা"], max: 600, f: [
+    ["photo"], ["patient", "রোগীর নাম", "text", 1], ["bg", "রক্তের গ্রুপ", "sel", 1, BG], ["bags", "ব্যাগ", "number", 1], ["hospital", "হাসপাতাল / স্থান", "text", 1], ["area", "এলাকা / ইউনিয়ন", "text"], ["date", "কবে প্রয়োজন", "date", 1], ["phone", "মোবাইল", "tel", 1], ["note", "বিস্তারিত", "area"], ["status", "অবস্থা", "sel", 1, [["open", "চলমান"], ["done", "সম্পন্ন"]]]], def: { status: "open", bags: 1 } },
+  post: { col: "posts", t: ["নতুন নোটিশ / ছবি", "নোটিশ সম্পাদনা"], max: 900, f: [
+    ["photo"], ["title", "শিরোনাম", "text", 1], ["type", "ধরন", "sel", 1, ["নোটিশ", "ইভেন্ট", "গ্যালারি", "সফল রক্তদান"]], ["body", "বিবরণ", "area"]], def: { type: "নোটিশ" } },
+  set: { f: [["fb", "ফেসবুক গ্রুপের লিংক", "url"], ["phone", "হটলাইন নম্বর", "tel"], ["addr", "ঠিকানা", "text"], ["about", "সংক্ষিপ্ত পরিচিতি", "area"], ["notifyMode", "নোটিফিকেশন পদ্ধতি", "sel", 0, [["auto", "স্বয়ংক্রিয় — অনুরোধ এলেই দাতাদের কাছে যাবে"], ["manual", "ম্যানুয়াল — আমি 🔔 নোটিফাই চাপলে যাবে"], ["off", "বন্ধ"]]], ["vapid", "নোটিফিকেশন VAPID কী (Firebase → Project settings → Cloud Messaging → Web Push certificates)", "text"], ["sec", "ডেভেলপার তথ্য (সাইটের নিচে দেখাবে, নামে ক্লিক করলে বিস্তারিত)"], ["photo"], ["devName", "ডেভেলপারের নাম", "text"], ["devAbout", "ডেভেলপার সম্পর্কে", "area"], ["devLink", "যোগাযোগ লিংক (ফেসবুক/ওয়েবসাইট)", "url"]] }
+};
+function fields(list, v = {}, p = "") {
+  return list.map(([n, l, t, req, o]) => {
+    if (n === "photo") return `<div class="ph"><img id="${p}phI" src="${esc(v.photo || "")}" class="${v.photo ? "" : "hide"}" alt=""><div><label class="btn sm o" style="margin:0">📷 ছবি বাছুন<input type="file" accept="image/*" id="${p}phF" hidden></label> <button type="button" class="btn sm gr" id="${p}phX">মুছুন</button></div></div>`;
+    if (n === "sec") return `<h4 style="margin:20px 0 6px;color:var(--rd)">${l}</h4>`;
+    const r = req ? "required" : "", val = esc(v[n] ?? "");
+    if (t === "check") return `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="${n}" style="width:auto" ${v[n] ? "checked" : ""}> ${l}</label>`;
+    if (t === "sel") return `<label>${l}</label><select name="${n}" ${r}><option value="">নির্বাচন করুন</option>${OPT(o).map(([a, b]) => `<option value="${esc(a)}" ${v[n] === a ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>`;
+    if (t === "area") return `<label>${l}</label><textarea name="${n}" rows="3">${val}</textarea>`;
+    return `<label>${l}</label><input name="${n}" type="${t}" value="${val}" ${r} ${t === "number" ? 'min="0"' : ""} ${t === "tel" ? 'inputmode="numeric"' : ""}>`;
+  }).join("");
+}
+document.addEventListener("change", async e => {
+  const id = e.target.id; if ((id !== "phF" && id !== "sphF") || !e.target.files[0]) return;
+  const p = id[0] === "s" ? "s" : "";
+  try { const v = await compress(e.target.files[0], p ? 300 : (cur?.max || 500)); if (p) devPhoto = v; else photo = v; $(p + "phI").src = v; $(p + "phI").classList.remove("hide"); } catch { toast("ছবি পড়া যায়নি"); }
+});
+document.addEventListener("click", e => {
+  if (e.target.id === "phX") { photo = ""; $("phI").classList.add("hide"); }
+  if (e.target.id === "sphX") { devPhoto = ""; $("sphI").classList.add("hide"); }
+});
+
+function openForm(k, id) {
+  const s = SCHEMA[k], list = { donor: D, req: R, post: P }[k], item = id ? list.find(x => x.id === id) : null;
+  cur = { k, id, max: s.max }; photo = item?.photo || "";
+  $("dgT").textContent = s.t[item ? 1 : 0]; $("dgF").innerHTML = fields(s.f, item || s.def); $("dg").showModal();
+}
+$("dgX").onclick = () => $("dg").close();
+const collect = (form, list) => {
+  const o = {};
+  for (const [n, , t] of list) { if (n === "photo" || n === "sec") continue; const el = form.elements[n]; o[n] = t === "check" ? el.checked : t === "number" ? (+el.value || 0) : el.value.trim(); }
+  return o;
+};
+$("df").onsubmit = async e => {
+  e.preventDefault(); const s = SCHEMA[cur.k], data = collect(e.target, s.f); data.photo = photo;
+  if (data.phone !== undefined && !/^01[3-9]\d{8}$/.test(data.phone)) return toast("সঠিক মোবাইল নম্বর দিন");
+  try {
+    if (cur.id) await updateDoc(doc(db, s.col, cur.id), data); else {
+      const nr = await addDoc(collection(db, s.col), { ...data, createdAt: serverTimestamp() });
+      if (cur.k === "req" && data.status === "open") fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + (await auth.currentUser.getIdToken()) }, body: JSON.stringify({ id: nr.id, force: true, auto: true }) }).then(r => r.json()).then(j => j.sent != null && toast(`🔔 ${bn(j.sent)} জনকে নোটিফিকেশন গেছে`)).catch(() => {});
+    }
+    $("dg").close(); toast("✅ সংরক্ষিত"); load();
+  } catch (er) { console.error(er); toast("সংরক্ষণ ব্যর্থ — ছবি ছোট করে দেখুন"); }
+};
+
+// auth
+onAuthStateChanged(auth, async u => {
+  if (!u) { me = null; $("login").classList.remove("hide"); $("app").classList.add("hide"); $("mn").classList.add("hide"); return; }
+  try {
+    const sn = await getDoc(doc(db, "admins", u.uid));
+    if (sn.exists()) me = sn.data();
+    else { me = { role: "super", name: u.email, email: u.email, perms: {} }; await setDoc(doc(db, "admins", u.uid), { ...me, createdAt: serverTimestamp() }); }
+  } catch (e) { console.error(e); me = null; alert("এই অ্যাকাউন্টের অ্যাডমিন অ্যাক্সেস নেই। মেইন অ্যাডমিনের সাথে যোগাযোগ করুন।"); signOut(auth); return; }
+  $("login").classList.add("hide"); $("app").classList.remove("hide"); $("mn").classList.remove("hide");
+  $("who").textContent = (me.name || u.email) + (me.role === "super" ? " (সুপার)" : "");
+  const vis = { dash: 1, donors: can("d_view"), reqs: can("r_view"), posts: can("p_manage"), set: can("s_edit"), adm: me.role === "super" };
+  $$("[data-v]").forEach(b => b.classList.toggle("hide", !vis[b.dataset.v]));
+  document.querySelector('[data-a="new"][data-k="donor"]').classList.toggle("hide", !can("d_add"));
+  document.querySelector('[data-a="new"][data-k="req"]').classList.toggle("hide", !can("r_add"));
+  show("dash"); load();
+});
+$("lf").onsubmit = async e => {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); $("lerr").textContent = "";
+  try { await signInWithEmailAndPassword(auth, f.email, f.pass); e.target.reset(); } catch { $("lerr").textContent = "ইমেইল বা পাসওয়ার্ড ভুল"; }
+};
+$("lo").onclick = $("lo2").onclick = e => { e.preventDefault(); signOut(auth); };
+
+// nav
+const T = { dash: "ড্যাশবোর্ড", donors: "রক্তদাতা", reqs: "রক্তের অনুরোধ", posts: "নোটিশ ও ছবি", set: "সেটিংস", adm: "অ্যাডমিন ব্যবস্থাপনা" };
+function show(v) {
+  view = v; Object.keys(T).forEach(x => $("v-" + x).classList.toggle("hide", x !== v));
+  $$("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v)); $("ttl").textContent = T[v]; scrollTo(0, 0);
+}
+$$("[data-v]").forEach(b => b.onclick = () => show(b.dataset.v)); $("rf").onclick = load;
+$("dbg").innerHTML = $("rbg").innerHTML = `<option value="">সব গ্রুপ</option>` + BG.map(b => `<option>${b}</option>`).join("");
+
+// data
+async function load() {
+  try {
+    const g = async c => { try { return (await getDocs(collection(db, c))).docs.map(d => ({ id: d.id, ...d.data() })); } catch { return []; } };
+    [D, R, P, A] = await Promise.all([g("donors"), g("requests"), g("posts"), me.role === "super" ? g("admins") : []]);
+    const ts = x => x.createdAt?.seconds || 0;
+    D.sort((a, b) => (a.approved - b.approved) || ts(b) - ts(a)); R.sort((a, b) => ts(b) - ts(a)); P.sort((a, b) => ts(b) - ts(a));
+    const s = await getDoc(doc(db, "settings", "site")), sd = s.exists() ? s.data() : {}; devPhoto = sd.devPhoto || ""; $("sfF").innerHTML = fields(SCHEMA.set.f, { ...sd, photo: sd.devPhoto }, "s");
+    $("sub").textContent = "আপডেট: " + new Date().toLocaleTimeString("bn-BD");
+    dash(); donors(); reqs(); posts(); adms();
+  } catch (e) { console.error(e); toast("ডেটা লোড ব্যর্থ — Firestore rules দেখুন"); }
+}
+$("sf").onsubmit = async e => {
+  e.preventDefault();
+  try { await setDoc(doc(db, "settings", "site"), { ...collect(e.target, SCHEMA.set.f), devPhoto }); toast("✅ সেটিংস সংরক্ষিত"); } catch { toast("ব্যর্থ হয়েছে"); }
+};
+function dash() {
+  const ap = D.filter(d => d.approved), pe = D.filter(d => !d.approved), op = R.filter(r => r.status === "open");
+  $("k1").textContent = bn(ap.length); $("k2").textContent = bn(pe.length); $("k3").textContent = bn(op.length); $("k4").textContent = bn(R.length - op.length);
+  for (const [id, n] of [["bdD", pe.length], ["bdR", op.length]]) { $(id).textContent = bn(n); $(id).classList.toggle("hide", !n); }
+  const cnt = BG.map(b => [b, ap.filter(d => d.bg === b).length]), mx = Math.max(1, ...cnt.map(c => c[1]));
+  $("bars").innerHTML = cnt.map(([b, n]) => `<div class="bar"><div class="l">${b}</div><div class="tr"><i style="width:${n / mx * 100}%"></i></div><div class="v">${bn(n)}</div></div>`).join("");
+  $("pend").innerHTML = pe.length ? pe.slice(0, 6).map(d => `<div class="nm" style="padding:8px 0;border-top:1px solid var(--b)">${av(d)}<div style="flex:1"><b>${esc(d.name)}</b> <span class="chip rd">${esc(d.bg)}</span><div style="color:var(--m);font-size:12.5px">${esc(d.area)} · ${esc(d.phone)}</div></div>${can("d_appr") ? `<button class="btn sm g" data-a="appr" data-id="${d.id}" data-v="1">অনুমোদন</button>` : ""}</div>`).join("") : `<div class="empty">কোনো অপেক্ষমাণ নেই 🎉</div>`;
+}
+const has = (o, q) => !q || Object.values(o).join(" ").toLowerCase().includes(q.toLowerCase());
+function donors() {
+  const q = $("dq").value.trim(), st = $("dst").value, bg = $("dbg").value, cA = can("d_appr"), cE = can("d_edit"), cD = can("d_del");
+  const l = D.filter(d => has({ a: d.name, b: d.phone, c: d.area }, q) && (!bg || d.bg === bg) && (!st || (st === "p" ? !d.approved : st === "a" ? d.approved : d.approved && elig(d))));
+  $("dl").innerHTML = l.length ? `<table><thead><tr><th>দাতা</th><th>গ্রুপ</th><th>মোবাইল</th><th>এলাকা</th><th>মোট দান</th><th>সর্বশেষ দান</th><th>অবস্থা</th><th></th></tr></thead><tbody>` + l.map(d => `<tr>
+    <td class="nmc"><div class="nm">${av(d)}<b>${esc(d.name)}</b></div></td><td data-l="গ্রুপ"><span class="bgb">${esc(d.bg)}</span></td><td data-l="মোবাইল">${esc(d.phone)}</td><td data-l="এলাকা">${esc(d.area)}</td><td data-l="মোট দান">${bn(d.count || 0)} বার</td><td data-l="সর্বশেষ দান">${esc(d.last) || "—"}</td>
+    <td data-l="অবস্থা"><span class="chip ${d.approved ? "ok" : "wn"}">${d.approved ? "অনুমোদিত" : "অপেক্ষমাণ"}</span></td>
+    <td class="a">${cA ? `<button class="btn sm ${d.approved ? "gr" : "g"}" data-a="appr" data-id="${d.id}" data-v="${d.approved ? 0 : 1}">${d.approved ? "বাতিল" : "✔ অনুমোদন"}</button>` : ""}${cE ? `<button class="btn sm o" data-a="today" data-id="${d.id}">🩸 আজ দিয়েছেন</button><button class="btn sm o" data-a="edit" data-k="donor" data-id="${d.id}">✏️ এডিট</button>` : ""}<a class="btn sm o" href="tel:${esc(d.phone)}">📞</a>${cD ? `<button class="btn sm" data-a="del" data-k="donors" data-id="${d.id}">🗑</button>` : ""}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">কোনো দাতা পাওয়া যায়নি</div>`;
+}
+function reqs() {
+  const q = $("rq").value.trim(), st = $("rst").value, bg = $("rbg").value, cE = can("r_edit"), cD = can("r_del");
+  const l = R.filter(r => has({ a: r.patient, b: r.hospital, c: r.phone }, q) && (!bg || r.bg === bg) && (!st || r.status === st));
+  $("rl").innerHTML = l.length ? `<table><thead><tr><th>রোগী</th><th>গ্রুপ</th><th>ব্যাগ</th><th>হাসপাতাল</th><th>তারিখ</th><th>মোবাইল</th><th>অবস্থা</th><th></th></tr></thead><tbody>` + l.map(r => `<tr>
+    <td class="nmc"><div class="nm">${av(r)}<div><b>${esc(r.patient)}</b>${r.note ? `<div style="color:var(--m);font-size:12px">${esc(r.note)}</div>` : ""}</div></div></td><td data-l="গ্রুপ"><span class="bgb">${esc(r.bg)}</span></td><td data-l="ব্যাগ">${bn(r.bags)}</td><td data-l="হাসপাতাল">${esc(r.hospital)}</td><td data-l="তারিখ">${esc(r.date)}</td><td data-l="মোবাইল">${esc(r.phone)}</td>
+    <td data-l="অবস্থা"><span class="chip ${r.status === "open" ? "rd" : "ok"}">${r.status === "open" ? "চলমান" : "সম্পন্ন"}</span></td>
+    <td class="a">${cE ? `<button class="btn sm ${r.status === "open" ? "g" : "gr"}" data-a="stat" data-id="${r.id}" data-v="${r.status === "open" ? "done" : "open"}">${r.status === "open" ? "✔ সম্পন্ন" : "↩ চালু"}</button><button class="btn sm o" data-a="edit" data-k="req" data-id="${r.id}">✏️ এডিট</button>${r.status === "open" ? `<button class="btn sm o" data-a="notif" data-id="${r.id}">🔔 নোটিফাই</button>` : ""}` : ""}<a class="btn sm o" href="tel:${esc(r.phone)}">📞</a>${cD ? `<button class="btn sm" data-a="del" data-k="requests" data-id="${r.id}">🗑</button>` : ""}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">কোনো অনুরোধ নেই</div>`;
+}
+function posts() {
+  $("pl").innerHTML = P.length ? P.map(p => `<div class="card pcard">${okImg(p.photo) ? `<img src="${p.photo}" alt="">` : ""}<span class="chip wn">${esc(p.type)}</span><h3 style="margin:6px 0 0">${esc(p.title)}</h3><p>${esc(p.body)}</p><div class="nm"><button class="btn sm o" data-a="edit" data-k="post" data-id="${p.id}">✏️ এডিট</button><button class="btn sm" data-a="del" data-k="posts" data-id="${p.id}">🗑 মুছুন</button></div></div>`).join("") : `<div class="empty" style="grid-column:1/-1">এখনো কোনো নোটিশ বা ছবি নেই</div>`;
+}
+// অ্যাডমিন ব্যবস্থাপনা (শুধু সুপার অ্যাডমিন)
+let aid = null;
+function adms() {
+  if (me.role !== "super") return; const uid = auth.currentUser?.uid;
+  $("al").innerHTML = A.length ? A.map(a => `<div class="card" style="margin-bottom:10px"><div class="nm"><span class="av ph0">${esc((a.name || a.email || "?")[0])}</span><div style="flex:1;min-width:0"><b>${esc(a.name)}</b> <span class="chip ${a.role === "super" ? "rd" : "wn"}">${a.role === "super" ? "সুপার" : "সাধারণ"}</span><div style="color:var(--m);font-size:12.5px;word-break:break-all">${esc(a.email)}</div><div style="color:var(--m);font-size:12.5px">${a.role === "super" ? "সব অনুমতি আছে" : bn(PERMS.filter(([k]) => a.perms?.[k]).length) + "/" + bn(PERMS.length) + " টি অনুমতি"}</div></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn sm o" data-a="editAdm" data-id="${a.id}">✏️ অনুমতি</button><button class="btn sm o" data-a="resetAdm" data-em="${esc(a.email)}">🔑 পাসওয়ার্ড রিসেট</button>${a.id !== uid ? `<button class="btn sm" data-a="del" data-k="admins" data-id="${a.id}">🗑 সরান</button>` : ""}</div></div>`).join("") : `<div class="empty">কোনো অ্যাডমিন নেই</div>`;
+}
+function openAdm(id) {
+  const a = id ? A.find(x => x.id === id) : null, f = $("af").elements; aid = id; $("af").reset();
+  $("adT").textContent = a ? "অ্যাডমিনের অনুমতি সম্পাদনা" : "নতুন অ্যাডমিন";
+  f.aname.value = a?.name || ""; f.aemail.value = a?.email || ""; f.aemail.readOnly = !!a; f.apass.required = !a; $("passW").classList.toggle("hide", !!a); f.role.value = a?.role || "sub";
+  $("pp").innerHTML = PERMS.map(([k, l]) => `<label class="pk"><input type="checkbox" name="p_${k}" ${a?.perms?.[k] ? "checked" : ""}> ${l}</label>`).join("");
+  $("ppW").classList.toggle("hide", f.role.value === "super"); $("ad").showModal();
+}
+$("roleSel").onchange = () => $("ppW").classList.toggle("hide", $("roleSel").value === "super");
+$("adX").onclick = () => $("ad").close();
+$("af").onsubmit = async e => {
+  e.preventDefault(); const f = e.target.elements, perms = {}; PERMS.forEach(([k]) => perms[k] = f["p_" + k].checked);
+  const base = { name: f.aname.value.trim(), email: f.aemail.value.trim().toLowerCase(), role: f.role.value, perms };
+  try {
+    if (aid) await updateDoc(doc(db, "admins", aid), { name: base.name, role: base.role, perms });
+    else { const sa = getAuth(initializeApp(CFG, "sec" + Date.now())); const cr = await createUserWithEmailAndPassword(sa, base.email, f.apass.value); await signOut(sa); await setDoc(doc(db, "admins", cr.user.uid), { ...base, createdAt: serverTimestamp() }); }
+    $("ad").close(); toast("✅ সংরক্ষিত"); load();
+  } catch (er) { console.error(er); toast(er.code === "auth/email-already-in-use" ? "এই ইমেইল আগে থেকেই নিবন্ধিত" : er.code === "auth/weak-password" ? "পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন" : "ব্যর্থ হয়েছে"); }
+};
+["dq","dst","dbg"].forEach(i => $(i).oninput = donors); ["rq","rst","rbg"].forEach(i => $(i).oninput = reqs);
+
+// actions
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const { a, id, v, k } = b.dataset;
+  try {
+    if (a === "new") return openForm(k);
+    if (a === "notif") { const rs = await fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + (await auth.currentUser.getIdToken()) }, body: JSON.stringify({ id, force: true }) }); const j = await rs.json(); return toast(rs.ok ? `🔔 ${bn(j.sent || 0)} জনকে নোটিফিকেশন পাঠানো হয়েছে` : "পাঠানো যায়নি: " + (j.error || "")); }
+    if (a === "newAdm") return openAdm();
+    if (a === "editAdm") return openAdm(id);
+    if (a === "resetAdm") { await sendPasswordResetEmail(auth, b.dataset.em); return toast("📧 পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে"); }
+    if (a === "edit") return openForm(k, id);
+    if (a === "appr") await updateDoc(doc(db, "donors", id), { approved: v === "1" });
+    else if (a === "today") await updateDoc(doc(db, "donors", id), { last: localToday(), count: (D.find(x => x.id === id)?.count || 0) + 1 });
+    else if (a === "stat") await updateDoc(doc(db, "requests", id), { status: v });
+    else if (a === "del") { if (!confirm("স্থায়ীভাবে মুছে ফেলবেন?")) return; await deleteDoc(doc(db, k, id)); }
+    toast("✅ সম্পন্ন"); load();
+  } catch (er) { console.error(er); toast("ব্যর্থ হয়েছে"); }
+});
+
+$("csv").onclick = () => {
+  const rows = [["নাম","গ্রুপ","বয়স","মোবাইল","এলাকা","সর্বশেষ দান","অবস্থা"], ...D.map(d => [d.name, d.bg, d.age, d.phone, d.area, d.last, d.approved ? "অনুমোদিত" : "অপেক্ষমাণ"])];
+  const csv = "\ufeff" + rows.map(r => r.map(c => `"${csvSafe(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "donors.csv"; a.click();
+};
+</script>
+</body>
+</html>

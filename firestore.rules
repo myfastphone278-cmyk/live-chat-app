@@ -1,0 +1,132 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- সাহায্যকারী ফাংশন ----------
+    function main() {
+      return request.auth != null
+        && request.auth.token.email == 'myfastphone278@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function adm() {
+      return get(/databases/$(database)/documents/admins/$(request.auth.uid)).data;
+    }
+    function can(p) {
+      return isAdmin() && (adm().role == 'super' || adm().perms[p] == true);
+    }
+    function isMe(id) {
+      return request.auth != null && request.auth.uid == id;
+    }
+
+    // ---------- যাচাইয়ের ফাংশন ----------
+    function bgOk(b) {
+      return b in ['A+','A-','B+','B-','O+','O-','AB+','AB-'];
+    }
+    function phoneOk(p) {
+      return p is string && p.matches('^01[3-9][0-9]{8}$');
+    }
+    function txt(s, n) {
+      return s is string && s.size() <= n;
+    }
+    // ছবি শুধু JPEG data-URL (অ্যাপ নিজেই কমপ্রেস করে JPEG বানায়) এবং ~১৫০KB এর মধ্যে
+    function photoOk(p) {
+      return p is string && (p == '' || (p.size() < 200000
+        && p.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')));
+    }
+    function donorOk(d) {
+      return d.keys().hasOnly(['name','bg','age','phone','area','last','photo','uid','email','count','approved','createdAt'])
+        && d.keys().hasAll(['name','bg','age','phone','area','last','photo','uid','email','count','approved'])
+        && txt(d.name, 80) && d.name.size() > 0
+        && bgOk(d.bg)
+        && d.age is int && d.age >= 18 && d.age <= 60
+        && phoneOk(d.phone)
+        && txt(d.area, 80)
+        && txt(d.last, 10)
+        && photoOk(d.photo)
+        && d.uid == request.auth.uid
+        && d.email == request.auth.token.email
+        && d.count is int && d.count >= 0 && d.count <= 500;
+    }
+    function publicRequestOk(d) {
+      return d.keys().hasOnly(['patient','bg','bags','hospital','area','date','phone','note','status','createdAt'])
+        && d.keys().hasAll(['patient','bg','bags','hospital','area','date','phone','note','status','createdAt'])
+        && d.status == 'open'
+        && d.createdAt == request.time
+        && bgOk(d.bg)
+        && txt(d.patient, 80) && d.patient.size() > 0
+        && txt(d.hospital, 120) && d.hospital.size() > 0
+        && txt(d.area, 80)
+        && txt(d.date, 10)
+        && txt(d.note, 500)
+        && d.bags is int && d.bags >= 1 && d.bags <= 20
+        && phoneOk(d.phone);
+    }
+
+    // ---------- দাতা ----------
+    match /donors/{id} {
+      allow read: if resource.data.approved == true || can('d_view') || isMe(id);
+
+      allow create: if can('d_add')
+        || (isMe(id)
+            && donorOk(request.resource.data)
+            && request.resource.data.approved == false
+            && request.resource.data.count <= 200
+            && request.resource.data.createdAt == request.time);
+
+      allow update: if can('d_edit')
+        // শুধু অনুমোদনের অনুমতি থাকলে কেবল approved ফিল্ড বদলানো যাবে
+        || (can('d_appr')
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved']))
+        // দাতা নিজের তথ্য বদলাতে পারবেন, কিন্তু approved / count / uid নয়
+        || (isMe(id)
+            && donorOk(request.resource.data)
+            && request.resource.data.approved == resource.data.approved
+            && request.resource.data.count == resource.data.count
+            && request.resource.data.uid == resource.data.uid);
+
+      allow delete: if can('d_del') || isMe(id);
+    }
+
+    // ---------- রক্তের অনুরোধ ----------
+    match /requests/{id} {
+      allow read: if true;
+      allow create: if can('r_add') || publicRequestOk(request.resource.data);
+      allow update: if can('r_edit');
+      allow delete: if can('r_del');
+    }
+
+    match /posts/{id} {
+      allow read: if true;
+      allow write: if can('p_manage');
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if can('s_edit');
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null
+        && (request.auth.uid == uid || main() || (isAdmin() && adm().role == 'super'));
+      allow write: if main() || (isAdmin() && adm().role == 'super');
+    }
+
+    // ---------- নোটিফিকেশন টোকেন ----------
+    match /tokens/{token} {
+      allow read: if can('d_view');
+      allow create, update: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.token == token
+        && request.resource.data.keys().hasOnly(['token','uid','bg','phone','area','onlyArea','createdAt'])
+        && bgOk(request.resource.data.bg)
+        && txt(request.resource.data.phone, 20)
+        && txt(request.resource.data.area, 80);
+      allow delete: if request.auth != null
+        && (resource.data.uid == request.auth.uid || can('d_del'));
+    }
+  }
+}
